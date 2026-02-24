@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 270 30% 99%;
+    --foreground: 270 50% 10%;
+
+    --card: 270 30% 98%;
+    --card-foreground: 270 50% 10%;
+
+    --popover: 270 30% 99%;
+    --popover-foreground: 270 50% 10%;
+
+    --primary: 270 70% 50%;
+    --primary-foreground: 270 30% 98%;
+
+    --secondary: 270 30% 94%;
+    --secondary-foreground: 270 50% 20%;
+
+    --muted: 270 20% 94%;
+    --muted-foreground: 270 15% 45%;
+
+    --accent: 280 60% 60%;
+    --accent-foreground: 270 30% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 25% 88%;
+    --input: 270 25% 88%;
+    --ring: 270 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom purple gradient colors */
+    --purple-light: 270 80% 95%;
+    --purple-medium: 270 70% 85%;
+    --purple-deep: 270 60% 50%;
+    --purple-dark: 270 50% 30%;
+    --violet: 280 70% 55%;
+    --lavender: 260 60% 75%;
+
+    --sidebar-background: 270 30% 98%;
+    --sidebar-foreground: 270 40% 26%;
+    --sidebar-primary: 270 60% 35%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 270 30% 95%;
+    --sidebar-accent-foreground: 270 50% 15%;
+    --sidebar-border: 270 25% 90%;
+    --sidebar-ring: 270 70% 60%;
+  }
+
+  .dark {
+    --background: 270 40% 8%;
+    --foreground: 270 20% 95%;
+
+    --card: 270 40% 12%;
+    --card-foreground: 270 20% 95%;
+
+    --popover: 270 40% 10%;
+    --popover-foreground: 270 20% 95%;
+
+    --primary: 270 70% 65%;
+    --primary-foreground: 270 40% 10%;
+
+    --secondary: 270 30% 18%;
+    --secondary-foreground: 270 20% 90%;
+
+    --muted: 270 30% 18%;
+    --muted-foreground: 270 15% 60%;
+
+    --accent: 280 60% 55%;
+    --accent-foreground: 270 20% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 30% 20%;
+    --input: 270 30% 20%;
+    --ring: 270 70% 60%;
+
+    --purple-light: 270 50% 20%;
+    --purple-medium: 270 50% 30%;
+    --purple-deep: 270 60% 55%;
+    --purple-dark: 270 50% 75%;
+    --violet: 280 70% 60%;
+    --lavender: 260 50% 50%;
+
+    --sidebar-background: 270 40% 10%;
+    --sidebar-foreground: 270 20% 90%;
+    --sidebar-primary: 270 60% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 30% 16%;
+    --sidebar-accent-foreground: 270 20% 90%;
+    --sidebar-border: 270 30% 18%;
+    --sidebar-ring: 270 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .gradient-purple {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--purple-light)) 0%,
+      hsl(var(--purple-medium)) 50%,
+      hsl(var(--lavender)) 100%
+    );
+  }
+
+  .gradient-purple-dark {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--purple-deep)) 0%,
+      hsl(var(--violet)) 50%,
+      hsl(var(--primary)) 100%
+    );
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--violet)) 50%,
+      hsl(var(--accent)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: hsla(var(--card), 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsla(var(--border), 0.5);
+  }
+}
